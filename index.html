@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Форма обратной связи</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background-color: #f6f8fa;
+      color: #0d1117;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 16px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+      padding: 32px;
+    }
+
+    .title {
+      margin: 0 0 18px;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: #57606a;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: 600;
+      color: #24292f;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+      background: #f6f8fa;
+      color: #24292f;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #0969da;
+      box-shadow: 0 0 0 4px rgba(9, 105, 218, 0.12);
+      background: #ffffff;
+    }
+
+    button {
+      margin-top: 22px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #2f81f7;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1f6feb;
+    }
+
+    .message {
+      margin-top: 22px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .error {
+      color: #b33a32;
+    }
+
+    .success {
+      color: #0b5c14;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="title">Обратная связь</h1>
+    <p class="subtitle">Оставьте сообщение, и я свяжусь с вами после проверки данных.</p>
+
+    <form id="feedback-form">
+      <label for="name">Имя</label>
+      <input type="text" id="name" name="name" placeholder="Введите имя">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Введите email">
+
+      <label for="comment">Комментарий</label>
+      <textarea id="comment" name="comment" rows="5" placeholder="Введите комментарий"></textarea>
+
+      <button type="submit">Отправить</button>
+    </form>
+
+    <div id="result" class="message"></div>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const result = document.getElementById('result');
+
+    function isValidEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      result.textContent = '';
+      result.className = 'message';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const comment = document.getElementById('comment').value.trim();
+
+      if (!name || !email || !comment) {
+        result.textContent = 'Пожалуйста, заполните все поля.';
+        result.classList.add('error');
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        result.textContent = 'Введите корректный email.';
+        result.classList.add('error');
+        return;
+      }
+
+      const message = document.createElement('p');
+      message.className = 'success';
+      message.textContent = `Привет, ${name}! Спасибо за ваш комментарий: "${comment}". Мы свяжемся с вами на ${email}.`;
+      result.appendChild(message);
+    });
+  </script>
+</body>
+</html>
